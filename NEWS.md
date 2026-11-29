@@ -1,17 +1,32 @@
-## Release 0.30 (??-???-2023)
+## Release 0.30 (30-Nov-2026)
 
-This release adds formal support for Python 3.12, and PyPy 3.10.
-Also removes supports for Python 3.7.
+This release supports Python 3.11 through 3.15 and PyPy 3.11, and drops
+formal support for Python 3.7 through 3.10. It also improves compatibility
+with `cx_Freeze` and updates several build and test workflows.
 
-* BREAKING CHANGE: Drop formal support for Python 3.7. by @Callek (#385)
-* FIX: Support cx_Freeze >= 6.11. by @spaam and @Callek. (#349 and #386)
-* FIX: Add PyPy 3.10 support. by @Callek (#385)
-* MNT: Add CPython and PyPy classifiers. by @Callek (#385)
-* MNT: Update `Cython` generated `.c` in `demoappext-setuptools` test project. by @Callek (#376)
-* CI: Run mypy only with lowest and highest supported CPython. by @Callek (#385)
-* CI: Set required Git configurations in tox.ini rather than rely on system. by @Callek (#385)
-* CI: Add Python 3.12 to CI (initially at it's rc1 version). by @Callek (#376)
-* CI: End testing on the end-of-life Python 3.7. by @effigies (#378)
+* BREAKING CHANGE: Drop support for Python 3.7 through 3.10; Python 3.11 is now
+  the minimum.
+  - by @Callek (#376, #385, #425, #428, #429), @effigies (#378), and
+    @yarikoptic (#400)
+* FIX: Support `cx_Freeze` 6.11 and newer, including its updated `build_exe`
+  path.
+  - by @spaam (#349) and @Callek (#386)
+* FIX: Print warnings to stderr.
+  - by @yarikoptic (#388)
+* FIX: Report missing `tomli` when `pyproject.toml` configuration requires it.
+  - by @yarikoptic (#389)
+* FIX: Use `gztar` for source distributions.
+  - by @sudhackar (#394)
+* FIX: Avoid a used-before-assignment error in version handling.
+  - by @dougiesquire (#403)
+* FIX: Use a consistent git hash length. by
+  - @dan-blanchard (#410)
+* MNT: Refresh the generated C test extension. (#376)
+* MNT: Replace `pkg_resources.parse_version` in a test.
+  - by @Mirochill (#427)
+* MNT: Improve mypy and `bdist_wheel` compatibility. (#395, #405)
+* CI: Improve sdist and wheel compatibility with modern setuptools. (#395, #430)
+* CI: Update GitHub Actions dependencies. (#397)
 
 ## Release 0.29 (7-Jul-2023)
 

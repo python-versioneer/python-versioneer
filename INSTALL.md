@@ -104,7 +104,7 @@ To versioneer-enable your project:
 
   ```toml
   [build-system]
-  requires = ["setuptools", "versioneer"]
+  requires = ["setuptools", "versioneer==0.30"]
   build-backend = "setuptools.build_meta"
   ```
 
