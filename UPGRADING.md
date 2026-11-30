@@ -5,6 +5,20 @@ must be configured. This document contains a list of releases where,
 when upgrading from an older release, you must make changes in your
 project.
 
+## Upgrading to 0.30
+
+- Versioneer no longer supports `python 3.10` or earlier.
+- When configuration is through `pyproject.toml` you no longer
+  need to use the `[toml]` extra, as that is available in stdlib
+  with `python 3.11+`. Change it to look like this instead:
+
+  ```toml
+  [build-system]
+  requires = ["setuptools", "versioneer==0.30"]
+  ```
+- The toml extra is allowed, empty, to allow for easier upgrades.
+  It will be removed in a future version without further announcement.
+
 ## Upgrading to 0.27 through 0.29
 
 Nothing special.
