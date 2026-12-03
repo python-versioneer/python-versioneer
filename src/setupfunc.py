@@ -152,7 +152,8 @@ def scan_setup_py() -> int:
 def setup_command() -> NoReturn:
     """Set up Versioneer and exit with appropriate error code."""
     errors = do_setup()
-    errors += scan_setup_py()
+    if os.path.exists("setup.py"):
+        errors += scan_setup_py()
     sys.exit(1 if errors else 0)
 
 
