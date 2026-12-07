@@ -36,9 +36,9 @@ jobs:
       run:
         shell: ${{ matrix.shell }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
@@ -62,10 +62,10 @@ jobs:
       run:
         shell: 'bash'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: 3
       - run: "pip install --no-binary :all: ."
@@ -76,10 +76,10 @@ jobs:
       run:
         shell: 'bash'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: 3
       - run: pip install --upgrade build twine
@@ -103,7 +103,7 @@ jobs:
           path: dist/
       - name: Unpack sdist
         run: tar xfvz dist/versioneer-*.tar.gz
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           # Must match a tox env; a bare "3" silently skips every env once a
           # new CPython is released before tox.ini knows about it.
