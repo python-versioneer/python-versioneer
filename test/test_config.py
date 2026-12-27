@@ -1,6 +1,10 @@
 import unittest
 import os, tempfile
 import configparser
+import subprocess
+from unittest import mock
+
+import versioneer
 
 from versioneer import get_config_from_root
 
@@ -30,6 +34,24 @@ class Parser(unittest.TestCase):
         self.assertEqual(cfg.tag_prefix, "v")
         self.assertEqual(cfg.parentdir_prefix, "petmail-")
         self.assertEqual(cfg.verbose, None)
+
+    def test_annotated_tags_only(self):
+        with tempfile.TemporaryDirectory() as root:
+            def git(*args):
+                subprocess.check_call(["git", *args], cwd=root)
+
+            git("init")
+            git("commit", "--allow-empty", "-m", "release")
+            git("tag", "-a", "v1.0", "-m", "release")
+            git("commit", "--allow-empty", "-m", "development")
+            git("tag", "v2.0")
+            with mock.patch.object(versioneer, "get_root", return_value=root):
+                with open(os.path.join(root, "setup.cfg"), "w") as f:
+                    f.write(base)
+                self.assertEqual(versioneer.get_version(), "2.0")
+                with open(os.path.join(root, "setup.cfg"), "a") as f:
+                    f.write("annotated_tags_only = true\n")
+                self.assertTrue(versioneer.get_version().startswith("1.0+1.g"))
 
     def test_empty(self):
         self.assertRaises(configparser.NoSectionError,

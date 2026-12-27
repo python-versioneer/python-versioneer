@@ -111,6 +111,7 @@ class make_long_version_py_git(Command):
                     {"DOLLAR": "$",
                      "STYLE": "pep440",
                      "TAG_PREFIX": "tag-",
+                     "ANNOTATED_TAGS_ONLY": False,
                      "PARENTDIR_PREFIX": "parentdir_prefix",
                      "VERSIONFILE_SOURCE": "versionfile_source",
                      })

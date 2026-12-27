@@ -158,6 +158,7 @@ def get_cmdclass(cmdclass: Optional[Dict[str, Any]] = None):
                             {"DOLLAR": "$",
                              "STYLE": cfg.style,
                              "TAG_PREFIX": cfg.tag_prefix,
+                             "ANNOTATED_TAGS_ONLY": cfg.annotated_tags_only,
                              "PARENTDIR_PREFIX": cfg.parentdir_prefix,
                              "VERSIONFILE_SOURCE": cfg.versionfile_source,
                              })
@@ -187,6 +188,7 @@ def get_cmdclass(cmdclass: Optional[Dict[str, Any]] = None):
                             {"DOLLAR": "$",
                              "STYLE": cfg.style,
                              "TAG_PREFIX": cfg.tag_prefix,
+                             "ANNOTATED_TAGS_ONLY": cfg.annotated_tags_only,
                              "PARENTDIR_PREFIX": cfg.parentdir_prefix,
                              "VERSIONFILE_SOURCE": cfg.versionfile_source,
                              })

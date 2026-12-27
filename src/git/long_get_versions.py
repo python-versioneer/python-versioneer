@@ -36,7 +36,10 @@ def get_versions() -> Dict[str, Any]:
                 "date": None}
 
     try:
-        pieces = git_pieces_from_vcs(cfg.tag_prefix, root, verbose)
+        pieces = git_pieces_from_vcs(
+            cfg.tag_prefix, root, verbose,
+            annotated_tags_only=cfg.annotated_tags_only,
+        )
         return render(pieces, cfg.style)
     except NotThisMethod:
         pass
