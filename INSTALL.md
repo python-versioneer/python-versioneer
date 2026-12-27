@@ -51,6 +51,11 @@ First, decide on values for the following configuration variables:
   tag_prefix='myproject-'. If you use unprefixed tags like '1.2.0', this
   should be an empty string, using either `tag_prefix=` or `tag_prefix=''`.
 
+* `annotated_tags_only`:
+
+  Set this to `true` to ignore lightweight tags when running `git describe`
+  in a checkout. By default, both annotated and lightweight tags are used.
+
 * `parentdir_prefix`:
 
   a optional string, frequently the same as tag_prefix, which appears at the

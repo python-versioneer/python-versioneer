@@ -40,6 +40,7 @@ class VersioneerConfig:
     VCS: str
     style: str
     tag_prefix: str
+    annotated_tags_only: bool
     versionfile_source: str
     versionfile_build: Optional[str]
     parentdir_prefix: Optional[str]
@@ -151,8 +152,10 @@ def get_config_from_root(root: str) -> VersioneerConfig:
     if isinstance(section, configparser.SectionProxy):
         # Make sure configparser translates to bool
         cfg.verbose = section.getboolean("verbose")
+        cfg.annotated_tags_only = section.getboolean("annotated_tags_only", False)
     else:
         cfg.verbose = section.get("verbose")
+        cfg.annotated_tags_only = section.get("annotated_tags_only") is True
 
     return cfg
 

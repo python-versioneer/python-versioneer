@@ -38,6 +38,7 @@ class VersioneerConfig:
     VCS: str
     style: str
     tag_prefix: str
+    annotated_tags_only: bool
     parentdir_prefix: str
     versionfile_source: str
     verbose: bool
@@ -51,6 +52,7 @@ def get_config() -> VersioneerConfig:
     cfg.VCS = "git"
     cfg.style = "%(STYLE)s"
     cfg.tag_prefix = "%(TAG_PREFIX)s"
+    cfg.annotated_tags_only = "%(ANNOTATED_TAGS_ONLY)s" == "True"
     cfg.parentdir_prefix = "%(PARENTDIR_PREFIX)s"
     cfg.versionfile_source = "%(VERSIONFILE_SOURCE)s"
     cfg.verbose = False

@@ -61,7 +61,10 @@ def get_versions(verbose: bool = False) -> Dict[str, Any]:
     from_vcs_f = handlers.get("pieces_from_vcs")
     if from_vcs_f:
         try:
-            pieces = from_vcs_f(cfg.tag_prefix, root, verbose)
+            pieces = from_vcs_f(
+                cfg.tag_prefix, root, verbose,
+                annotated_tags_only=cfg.annotated_tags_only,
+            )
             ver = render(pieces, cfg.style)
             if verbose:
                 print("got version from VCS %s" % ver)
